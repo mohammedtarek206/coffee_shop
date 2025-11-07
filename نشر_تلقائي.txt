@@ -1,0 +1,80 @@
+═══════════════════════════════════════════════════════════
+  دليل النشر التلقائي على PythonAnywhere
+═══════════════════════════════════════════════════════════
+
+📋 قائمة الملفات المطلوبة للرفع:
+
+✅ الملفات الأساسية:
+   • app.py
+   • wsgi.py ⭐ (مهم جداً!)
+   • init_products.py
+   • requirements.txt
+   • check_files.py (للتحقق)
+   • setup_pythonanywhere.py (مساعدة)
+
+✅ المجلدات:
+   • static/
+      - css/style.css
+      - js/admin.js
+      - js/cart.js
+      - js/main.js
+      - js/menu.js
+      - js/order.js
+   
+   • templates/
+      - admin.html
+      - admin_login.html
+      - cart.html
+      - index.html
+      - invoice.html
+      - menu.html
+      - order.html
+
+═══════════════════════════════════════════════════════════
+
+🚀 خطوات النشر (نسخ ولصق):
+
+1️⃣  افتح Bash Console في PythonAnywhere
+
+2️⃣  انتقل إلى مجلد المشروع:
+    cd ~/coffee_shop
+
+3️⃣  تحقق من الملفات:
+    python3.10 check_files.py
+
+4️⃣  ثبت المكتبات:
+    pip3.10 install --user -r requirements.txt
+
+5️⃣  هيئ قاعدة البيانات:
+    python3.10 init_products.py
+
+6️⃣  افتح ملف wsgi.py وعدّل السطر:
+    path = '/home/YOURUSERNAME/coffee_shop'
+    (استبدل YOURUSERNAME باسم المستخدم)
+
+7️⃣  في Web tab:
+    - Add a new web app
+    - Flask + Python 3.10
+    - WSGI: /home/YOURUSERNAME/coffee_shop/wsgi.py
+    - Reload
+
+═══════════════════════════════════════════════════════════
+
+📝 أوامر سريعة (انسخها كلها مرة واحدة):
+
+cd ~/coffee_shop && \
+python3.10 check_files.py && \
+pip3.10 install --user -r requirements.txt && \
+python3.10 init_products.py && \
+echo "✅ تم الإعداد! الآن حدّث wsgi.py وأعد التحميل"
+
+═══════════════════════════════════════════════════════════
+
+🔗 بعد النشر:
+
+العملاء: https://YOURUSERNAME.pythonanywhere.com
+الأدمن:  https://YOURUSERNAME.pythonanywhere.com/admin/login
+         (admin / admin123)
+
+═══════════════════════════════════════════════════════════
+

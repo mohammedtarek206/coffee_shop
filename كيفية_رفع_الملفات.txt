@@ -1,0 +1,207 @@
+═══════════════════════════════════════════════════════════
+  📤 كيفية رفع الملفات على PythonAnywhere
+═══════════════════════════════════════════════════════════
+
+هناك 3 طرق لرفع الملفات على PythonAnywhere:
+
+═══════════════════════════════════════════════════════════
+
+📁 الطريقة 1: رفع من خلال الموقع (الأسهل)
+
+1️⃣  سجل دخول إلى PythonAnywhere:
+   → https://www.pythonanywhere.com
+   → اضغط "Log in"
+
+2️⃣  افتح Files tab:
+   → من القائمة العلوية، اضغط على "Files"
+
+3️⃣  أنشئ مجلد جديد:
+   → اضغط على "New directory"
+   → اكتب: coffee_shop
+   → اضغط Enter
+
+4️⃣  افتح المجلد:
+   → اضغط على مجلد coffee_shop
+
+5️⃣  رفع الملفات:
+   
+   أ) رفع ملف واحد:
+      → اضغط "Upload a file"
+      → اختر الملف من جهازك
+      → انتظر حتى يكتمل الرفع
+   
+   ب) رفع مجلد:
+      → PythonAnywhere لا يدعم رفع مجلدات مباشرة
+      → ارفع الملفات داخل المجلد واحداً تلو الآخر
+      → أو استخدم الطريقة 2 (Git) أو 3 (Bash)
+
+6️⃣  إنشاء مجلدات فرعية:
+   → اضغط "New directory" لإنشاء:
+      • static
+      • templates
+   → ثم افتح كل مجلد وارفع الملفات بداخله
+
+═══════════════════════════════════════════════════════════
+
+📦 الطريقة 2: استخدام Git (الأسرع للمشاريع الكبيرة)
+
+1️⃣  أنشئ repository على GitHub:
+   → ارفع مشروعك إلى GitHub أولاً
+
+2️⃣  في PythonAnywhere - Bash console:
+   → افتح Bash console
+   → نفذ:
+   
+   cd ~
+   git clone https://github.com/YOURUSERNAME/YOURREPO.git coffee_shop
+   
+   (استبدل YOURUSERNAME و YOURREPO)
+
+3️⃣  إذا كان المشروع موجود على GitHub:
+   → ستحصل على جميع الملفات تلقائياً
+
+═══════════════════════════════════════════════════════════
+
+💻 الطريقة 3: استخدام Bash Console (للمستخدمين المتقدمين)
+
+1️⃣  افتح Bash console في PythonAnywhere
+
+2️⃣  أنشئ المجلد:
+   cd ~
+   mkdir coffee_shop
+   cd coffee_shop
+
+3️⃣  أنشئ المجلدات الفرعية:
+   mkdir -p static/css static/js templates
+
+4️⃣  استخدم wget أو curl لرفع الملفات:
+   → إذا كانت الملفات على رابط مباشر
+   → مثال:
+     wget https://example.com/app.py
+
+5️⃣  أو استخدم nano/vim لإنشاء الملفات:
+   nano app.py
+   → الصق المحتوى
+   → اضغط Ctrl+X ثم Y ثم Enter
+
+═══════════════════════════════════════════════════════════
+
+✅ قائمة الملفات المطلوبة للرفع:
+
+📄 الملفات الأساسية (في المجلد الرئيسي):
+   • app.py
+   • wsgi.py
+   • init_products.py
+   • requirements.txt
+   • check_files.py
+   • setup_pythonanywhere.py
+
+📁 مجلد static/:
+   → static/css/style.css
+   → static/js/admin.js
+   → static/js/cart.js
+   → static/js/main.js
+   → static/js/menu.js
+   → static/js/order.js
+
+📁 مجلد templates/:
+   → templates/admin.html
+   → templates/admin_login.html
+   → templates/cart.html
+   → templates/index.html
+   → templates/invoice.html
+   → templates/menu.html
+   → templates/order.html
+
+═══════════════════════════════════════════════════════════
+
+📝 خطوات تفصيلية للطريقة 1 (الأسهل):
+
+الخطوة 1: إنشاء المجلدات
+─────────────────────────
+1. Files tab → New directory → coffee_shop
+2. افتح coffee_shop
+3. New directory → static
+4. New directory → templates
+5. افتح static → New directory → css
+6. افتح static → New directory → js
+
+الخطوة 2: رفع الملفات الأساسية
+───────────────────────────────
+1. في مجلد coffee_shop
+2. Upload a file → اختر app.py
+3. كرر لكل ملف:
+   • wsgi.py
+   • init_products.py
+   • requirements.txt
+   • check_files.py
+
+الخطوة 3: رفع ملفات CSS
+────────────────────────
+1. افتح static/css/
+2. Upload a file → style.css
+
+الخطوة 4: رفع ملفات JavaScript
+───────────────────────────────
+1. افتح static/js/
+2. Upload a file لكل ملف:
+   • admin.js
+   • cart.js
+   • main.js
+   • menu.js
+   • order.js
+
+الخطوة 5: رفع ملفات Templates
+──────────────────────────────
+1. افتح templates/
+2. Upload a file لكل ملف:
+   • admin.html
+   • admin_login.html
+   • cart.html
+   • index.html
+   • invoice.html
+   • menu.html
+   • order.html
+
+═══════════════════════════════════════════════════════════
+
+💡 نصائح مهمة:
+
+✓ رتب الملفات قبل الرفع لتسهيل العملية
+✓ ارفع الملفات واحداً تلو الآخر
+✓ تأكد من رفع جميع الملفات قبل المتابعة
+✓ استخدم check_files.py للتحقق بعد الرفع
+
+═══════════════════════════════════════════════════════════
+
+🔍 التحقق من الرفع:
+
+بعد رفع جميع الملفات، افتح Bash console ونفذ:
+
+cd ~/coffee_shop
+python3.10 check_files.py
+
+هذا سيتحقق من وجود جميع الملفات المطلوبة.
+
+═══════════════════════════════════════════════════════════
+
+⚠️ مشاكل شائعة:
+
+❌ الملف لا يرفع:
+   → تحقق من حجم الملف (يجب أن يكون أقل من 100MB)
+   → جرب رفعه مرة أخرى
+
+❌ المجلد لا يظهر:
+   → تأكد من إنشائه في المكان الصحيح
+   → راجع المسار في الأعلى
+
+❌ الملفات مفقودة:
+   → استخدم check_files.py للتحقق
+   → تأكد من رفع جميع الملفات
+
+═══════════════════════════════════════════════════════════
+
+✨ نصيحة: ابدأ بإنشاء المجلدات أولاً، ثم ارفع الملفات
+
+═══════════════════════════════════════════════════════════
+

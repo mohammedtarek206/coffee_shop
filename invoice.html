@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فاتورة الطلب #{{ order.id }} - القنصل</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        @media print {
+            body {
+                background: white;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .invoice-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+            }
+            @page {
+                margin: 1cm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="no-print" style="text-align: center; padding: 1rem; background: #f8f9fa; margin-bottom: 2rem;">
+            <button onclick="window.print()" class="btn btn-primary" style="margin: 0.5rem;">🖨️ طباعة الفاتورة</button>
+            <a href="/admin" class="btn btn-secondary" style="margin: 0.5rem; text-decoration: none;">العودة للوحة التحكم</a>
+        </div>
+
+        <div class="invoice-header">
+            <div class="invoice-logo">
+                <h1>☕ القنصل</h1>
+                <p>كوفي شوب & مطعم</p>
+            </div>
+            <div class="invoice-info">
+                <h2>فاتورة</h2>
+                <p><strong>رقم الفاتورة:</strong> #{{ order.id }}</p>
+                <p><strong>التاريخ والوقت:</strong> {{ order.created_at }}</p>
+            </div>
+        </div>
+
+        <div class="invoice-section">
+            <h3>معلومات العميل</h3>
+            <div class="invoice-details">
+                <p><strong>الاسم:</strong> {{ order.customer_name }}</p>
+                <p><strong>رقم الهاتف:</strong> {{ order.phone }}</p>
+                {% if order.address %}
+                <p><strong>العنوان:</strong> {{ order.address }}</p>
+                {% endif %}
+                <p><strong>طريقة الدفع:</strong> {{ 'كاش' if order.payment_method == 'cash' else 'أونلاين' }}</p>
+            </div>
+        </div>
+
+        <div class="invoice-section">
+            <h3>تفاصيل الطلب</h3>
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>الكمية</th>
+                        <th>السعر</th>
+                        <th>الإجمالي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order_items %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.price }} جنيه</td>
+                        <td>{{ (item.quantity * item.price) }} جنيه</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="3" style="text-align: left;"><strong>الإجمالي:</strong></td>
+                        <td><strong>{{ order.total_price }} جنيه</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="invoice-footer">
+            <p><strong>شكراً لاختيارك القنصل!</strong></p>
+            <p>📞 للاستفسار: 01091021524</p>
+            <p>🚚 التوصيل: 01091021524</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                تم التطوير بواسطة: محمد طارق - 01284621015
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

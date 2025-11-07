@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الطلب - القنصل</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <div class="logo">
+                <h1>☕ القنصل</h1>
+                <p class="tagline">كوفي شوب & مطعم</p>
+            </div>
+            <nav class="nav">
+                <a href="/">الرئيسية</a>
+                <a href="/menu">المنيو</a>
+                <a href="/cart">السلة</a>
+                <a href="tel:01181191630">اتصل بنا</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="order-section">
+            <div class="container">
+                <h2 class="section-title">تأكيد الطلب</h2>
+                
+                <div class="order-form-container">
+                    <form id="order-form" class="order-form">
+                        <div class="form-group">
+                            <label for="name">الاسم *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">رقم الموبايل *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">العنوان (للتوصيل)</label>
+                            <textarea id="address" name="address" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment_method">طريقة الدفع *</label>
+                            <select id="payment_method" name="payment_method" required>
+                                <option value="">اختر طريقة الدفع</option>
+                                <option value="cash">كاش</option>
+                                <option value="online">أونلاين</option>
+                            </select>
+                        </div>
+
+                        <div class="order-summary">
+                            <h3>ملخص الطلب</h3>
+                            <div id="order-items-summary"></div>
+                            <div class="summary-total">
+                                <strong>الإجمالي: <span id="order-total">0</span> جنيه</strong>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            تأكيد الطلب
+                        </button>
+                    </form>
+                </div>
+
+                <div id="success-message" class="success-message" style="display: none;">
+                    <h3>✅ تم تأكيد الطلب بنجاح!</h3>
+                    <p>رقم الطلب: <span id="order-id"></span></p>
+                    <p>شكراً لك! سنتواصل معك قريباً.</p>
+                    <a href="/" class="btn btn-primary">العودة للرئيسية</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 القنصل - جميع الحقوق محفوظة</p>
+            <div class="developer-info">
+                <p>تم التطوير بواسطة: <strong>محمد طارق</strong></p>
+                <p>📞 <a href="tel:01284621015">01284621015</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/order.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,135 @@
+═══════════════════════════════════════════════════════════
+  دليل النشر على PythonAnywhere - نظام القنصل
+═══════════════════════════════════════════════════════════
+
+📋 الخطوات السريعة:
+
+1️⃣  إنشاء حساب على PythonAnywhere
+   → https://www.pythonanywhere.com
+   → سجل حساب جديد (مجاني)
+
+2️⃣  رفع الملفات:
+   → افتح Files tab في PythonAnywhere
+   → أنشئ مجلد جديد: coffee_shop
+   → ارفع جميع الملفات التالية:
+
+   📄 الملفات:
+      • app.py
+      • wsgi.py ⭐ (مهم جداً!)
+      • init_products.py
+      • requirements.txt
+      • check_files.py (للتحقق)
+      • setup_pythonanywhere.py (مساعدة)
+
+   📁 المجلدات (كاملة):
+      • static/ (المجلد كامل مع css و js)
+      • templates/ (المجلد كامل مع جميع HTML)
+
+3️⃣  تثبيت المكتبات:
+   → افتح Bash console في PythonAnywhere
+   → انسخ والصق الأوامر التالية:
+
+   cd ~/coffee_shop
+   pip3.10 install --user -r requirements.txt
+
+4️⃣  تهيئة قاعدة البيانات:
+   → في نفس Bash console:
+
+   python3.10 init_products.py
+
+5️⃣  التحقق من الملفات (اختياري):
+   → للتأكد من وجود جميع الملفات:
+
+   python3.10 check_files.py
+
+6️⃣  تحديث wsgi.py:
+   → افتح ملف wsgi.py في PythonAnywhere
+   → ابحث عن السطر:
+     path = '/home/yourusername/coffee_shop'
+   → استبدل 'yourusername' باسم المستخدم الخاص بك
+   → مثال: إذا كان اسم المستخدم 'mohamed123'
+     غيّر إلى: path = '/home/mohamed123/coffee_shop'
+   → احفظ الملف
+
+7️⃣  إعداد Web App:
+   → اذهب إلى Web tab في PythonAnywhere
+   → اضغط على "Add a new web app"
+   → اختر:
+     ✓ Flask
+     ✓ Python 3.10
+   → في حقل "WSGI configuration file":
+     اكتب: /home/YOURUSERNAME/coffee_shop/wsgi.py
+     (استبدل YOURUSERNAME باسم المستخدم)
+   → احفظ
+
+8️⃣  تحديث WSGI Configuration:
+   → في Web tab، اضغط على "WSGI configuration file"
+   → تأكد من أن الملف يحتوي على:
+     from app import app as application
+   → إذا كان مختلفاً، استبدله
+   → احفظ الملف
+
+9️⃣  إعادة تحميل التطبيق:
+   → في Web tab
+   → اضغط على زر "Reload" الأخضر
+   → انتظر حتى يظهر ✅
+
+═══════════════════════════════════════════════════════════
+
+✅ الوصول للتطبيق:
+
+📱 للعملاء:
+   https://YOURUSERNAME.pythonanywhere.com
+
+🔐 للأدمن:
+   https://YOURUSERNAME.pythonanywhere.com/admin/login
+   
+   اسم المستخدم: admin
+   كلمة المرور: admin123
+
+═══════════════════════════════════════════════════════════
+
+⚡ أوامر سريعة (انسخها كلها):
+
+cd ~/coffee_shop && \
+python3.10 check_files.py && \
+pip3.10 install --user -r requirements.txt && \
+python3.10 init_products.py && \
+echo "✅ تم الإعداد! الآن حدّث wsgi.py وأعد التحميل"
+
+═══════════════════════════════════════════════════════════
+
+🐛 استكشاف الأخطاء:
+
+❌ المشكلة: التطبيق لا يعمل
+   ✓ تحقق من أن جميع الملفات موجودة
+   ✓ تحقق من مسار wsgi.py صحيح
+   ✓ تحقق من أن المكتبات مثبتة
+   ✓ راجع Error log في Web tab
+
+❌ المشكلة: قاعدة البيانات فارغة
+   ✓ نفذ: python3.10 init_products.py
+
+❌ المشكلة: الصفحات لا تظهر بشكل صحيح
+   ✓ تأكد من رفع static/ كاملاً
+   ✓ تأكد من رفع templates/ كاملاً
+
+❌ المشكلة: خطأ في WSGI
+   ✓ تحقق من المسار في wsgi.py
+   ✓ تأكد من: application = app موجود
+
+═══════════════════════════════════════════════════════════
+
+📝 ملاحظات مهمة:
+
+✓ قاعدة البيانات SQLite ستُحفظ في مجلد المشروع
+✓ عند تحديث الملفات، اضغط Reload في Web tab
+✓ احفظ نسخة احتياطية من قاعدة البيانات بانتظام
+✓ في الإنتاج، غيّر secret_key في app.py
+
+═══════════════════════════════════════════════════════════
+
+📚 للمزيد من التفاصيل:
+   → راجع ملف README_DEPLOY.md
+
+═══════════════════════════════════════════════════════════
